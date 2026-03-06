@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Flood Prediction System</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#4facfe,#00f2fe);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:15px;
+width:420px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:8px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+.reset{
+background:#dc3545;
+}
+
+.reset:hover{
+background:#a71d2a;
+}
+
+.result{
+margin-top:20px;
+text-align:center;
+font-size:20px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌊 Flood Prediction System</h2>
+
+<form method="POST">
+
+<input name="rainfall_24h" placeholder="Rainfall last 24h (mm)" required>
+<input name="rainfall_3day" placeholder="Rainfall 3-day avg (mm)" required>
+<input name="river_level" placeholder="River Level (m)" required>
+<input name="soil_moisture" placeholder="Soil Moisture (%)" required>
+<input name="temperature" placeholder="Temperature (°C)" required>
+<input name="humidity" placeholder="Humidity (%)" required>
+<input name="wind_speed" placeholder="Wind Speed (km/h)" required>
+<input name="pressure" placeholder="Pressure (hPa)" required>
+
+<button type="submit">Predict Flood</button>
+
+<button type="reset" class="reset">Reset</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+{{ prediction }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
